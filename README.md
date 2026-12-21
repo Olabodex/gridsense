@@ -2,9 +2,11 @@
 
 **Know your power. Control your spending.**
 
-Pilot release: **v0.3**. [Public repository](https://github.com/Olabodex/gridsense)
+Electricity planning for Nigerian households. Track your units, understand your usage and explore ways to manage energy costs—without additional hardware.
 
-[Open GridSense](https://gridsense-olabodex.pages.dev/) | [Explore the synthetic demo](https://gridsense-olabodex.pages.dev/?demo=1). The employer demo is explicitly synthetic and needs no account.
+[Open GridSense](https://gridsense-olabodex.pages.dev/) | [Try the demo](https://gridsense-olabodex.pages.dev/?demo=1)
+
+Preview the features with sample data. No account required.
 
 ![GridSense overview using labelled synthetic demo data](docs/assets/demo-overview.png)
 
