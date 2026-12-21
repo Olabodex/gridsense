@@ -24,4 +24,4 @@ Use GitHub's private vulnerability reporting for this repository if the maintain
 
 ## Review limits
 
-Automated accessibility/security/browser checks cover the declared tested paths only. Physical Android/iOS and screen-reader review, actual meter OCR quality, external household validation and independent security assessment remain separate work. Check PROJECT.md for dated, verified results. No financial transactions or utility-authorized meter control are implemented.
+Automated accessibility/security/browser checks cover the declared tested paths only. Physical Android/iOS and screen-reader review, actual meter OCR quality, external household validation and independent security assessment remain separate work. Check the public CI runs for verified automated results. No financial transactions or utility-authorized meter control are implemented.

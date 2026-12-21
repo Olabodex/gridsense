@@ -15,3 +15,12 @@ public/ocr/
 artifacts/
 pilot-private/
 backups/
+
+# Local project planning and session handoff (not public source)
+/AGENTS.md
+/PROJECT.md
+/PORTFOLIO.md
+/DESIGN.md
+/DEPLOYMENT.md
+/PHONE-TEST.md
+/VALIDATION.md

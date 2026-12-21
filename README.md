@@ -2,7 +2,7 @@
 
 **Know your power. Control your spending.**
 
-Pilot release candidate: **v0.3**. [Public repository](https://github.com/Olabodex/gridsense) | [Engineering case study and demo script](PORTFOLIO.md) | [Validation protocol](VALIDATION.md)
+Pilot release: **v0.3**. [Public repository](https://github.com/Olabodex/gridsense)
 
 [Open GridSense](https://gridsense-olabodex.pages.dev/) | [Explore the synthetic demo](https://gridsense-olabodex.pages.dev/?demo=1). The employer demo is explicitly synthetic and needs no account.
 
@@ -10,9 +10,20 @@ Pilot release candidate: **v0.3**. [Public repository](https://github.com/Olabod
 
 GridSense helps answer: **How quickly are my units going, when might I need to recharge, and which routine changes could help?** It does this without an extra hardware purchase or a paid API. No forecast accuracy, actual savings or willingness-to-pay result is claimed.
 
-Local pilot build. Read [PHONE-TEST.md](PHONE-TEST.md) for the remaining physical-device acceptance checks.
+Physical-device installation, real meter OCR and household forecast accuracy still require validation.
 
 A local-first electricity planning PWA for Nigerian households. Built with Next.js, strict TypeScript, Tailwind CSS, Dexie/IndexedDB, Decimal.js and Lucide. No application backend, paid API or hosting account is needed for this version. Tesseract.js is an optional browser-only OCR experiment; Playwright provides isolated local browser tests.
+
+## Use on your phone
+
+Open [GridSense](https://gridsense-olabodex.pages.dev/) in your phone browser. Using it in the browser is enough; home-screen installation is optional.
+
+- Android Chrome: open the three-dot menu, choose **Add to home screen**, then **Install** (wording can vary).
+- iPhone Safari: open **Share**, choose **Add to Home Screen**, enable **Open as Web App** if shown, then tap **Add**.
+
+Official instructions: [Google Chrome](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en), [Apple Safari](https://support.apple.com/guide/iphone/iphea86e5236/ios).
+
+Let the app finish its first download and check Data & settings for offline readiness before trying airplane mode. Records do not sync between your computer and phone. Export a JSON backup from the browser holding your readings, then explicitly restore it on the phone if you want to move that history. Export any existing phone records before replacement.
 
 ## Run locally
 
@@ -71,7 +82,7 @@ npm run format:check
 
 Domain tests cover top-up timing, invalid intervals, forecast gates, short-interval noise, zero-rate scenarios, precise monetary inputs, simulation and Lagos month boundaries. Storage tests use fake-indexeddb and cover persistence and rejection of synthetic/invalid writes. Playwright tests cover original database migration, top-up entry, corrections, demo isolation, backup/restore/recovery, meter replacement, offline reload, safe pending updates, responsive layouts, manifest assets and a synthetic OCR path. They run against a disposable export on port 4173 using fresh profiles, never the personal browser profile. Real low-end Android/iOS and assistive technology checks still remain before an external pilot.
 
-The browser suite uses installed Microsoft Edge on Windows by default, avoiding a browser download. On other platforms, set `PW_CHANNEL` to a supported installed browser channel or install a suitable Playwright browser using its official tooling. Tests require the production build first. They copy `out` to ignored `.test-export` before testing; the update test changes only this disposable copy. There is no hosted CI quota consumption.
+The browser suite uses installed Microsoft Edge on Windows by default, avoiding a browser download. On other platforms, set `PW_CHANNEL` to a supported installed browser channel or install a suitable Playwright browser using its official tooling. Tests require the production build first. They copy `out` to ignored `.test-export` before testing; the update test changes only this disposable copy. Public CI uses standard free GitHub-hosted runners, without hosted caches or uploaded artifacts.
 
 OCR engine assets are copied from locked npm packages by `scripts/prepare-ocr.mjs` during `predev` and build. Generated `public/ocr` binaries are ignored by Git and excluded from the initial service-worker shell. Users opt into their download, after which they can be used offline. One synthetic printed-image benchmark is not a real meter accuracy result. No paid OCR or LLM service is called.
 
@@ -98,17 +109,17 @@ flowchart LR
   Store --> Export[Versioned JSON export and restore]
 ```
 
-Read [PROJECT.md](PROJECT.md), [DESIGN.md](DESIGN.md) and [AGENTS.md](AGENTS.md) for product context, current decisions and development conventions. Future cloud storage can implement a repository adapter while reusing the pure planning rules; synchronization still requires explicit conflict and authorization design.
+Future cloud storage can implement a repository adapter while reusing the pure planning rules; synchronization still requires explicit conflict and authorization design.
 
 ## Household validation
 
 Use the same kWh display. Record a timestamped balance at a convenient regular time (ideally daily), plus each top-up's units and actual application time. Do not enter full meter numbers, addresses or prepaid token strings. Never force depletion or run a generator for test data. Do not commit real readings, photos, receipts or backups.
 
-The current product and dependencies are not a claim of commercial readiness or validated savings. Hosting, account infrastructure and any remote repository setup are separate from the local implementation.
+The current product and dependencies are not a claim of commercial readiness or validated savings. The public app serves static assets; household records stay in the browser.
 
 ## Release and contribution
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for the verified zero-budget deployment path, [SECURITY.md](SECURITY.md) for the data boundary and reporting guidance, and [PHONE-TEST.md](PHONE-TEST.md) for physical-device checks. After building, `npm run package:release` uses Python 3.11+ to check static upload limits and create an ignored deployment zip; Python is not needed by the app or OCR at runtime.
+See [SECURITY.md](SECURITY.md) for the data boundary and reporting guidance. The static pilot is hosted on Cloudflare Pages Free. After building, `npm run package:release` uses Python 3.11+ to check static upload limits and create an ignored deployment zip; Python is not needed by the app or OCR at runtime.
 
 The public-repository CI workflow runs standard Ubuntu jobs only and skips private repositories under the current budget policy. It does not upload artifacts, use a hosted cache or provision infrastructure. Remote CI status must be verified for the published commit.
 
