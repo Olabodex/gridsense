@@ -1,0 +1,41 @@
+{
+  "name": "gridsense",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/prepare-ocr.mjs && next build --webpack && node scripts/offline.mjs",
+    "start": "node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write src scripts tests playwright.config.ts vitest.config.mts next.config.ts tsconfig.json postcss.config.mjs package.json README.md public/manifest.webmanifest",
+    "format:check": "prettier --check src scripts tests playwright.config.ts vitest.config.mts next.config.ts tsconfig.json postcss.config.mjs package.json README.md public/manifest.webmanifest",
+    "predev": "node scripts/prepare-ocr.mjs",
+    "test:e2e": "node scripts/prepare-e2e.mjs && playwright test",
+    "test:e2e:headed": "node scripts/prepare-e2e.mjs && playwright test --headed",
+    "package:release": "python scripts/package_release.py"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "decimal.js": "^10.6.0",
+    "dexie": "4.4.7",
+    "lucide-react": "1.94.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "fake-indexeddb": "^6.2.4",
+    "prettier": "^3.10.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "5.1.2"
+  }
+}

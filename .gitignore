@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+.npm-cache/
+*.tsbuildinfo
+.env*
+!.env.example
+coverage/
+playwright-report/
+test-results/
+public/ocr/
+
+.test-export/
+
+artifacts/
+pilot-private/
+backups/

@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible GridSense issue using synthetic data.
+body:
+  - type: markdown
+    attributes:
+      value: Do not post household backups, meter photos, tokens, addresses, credentials or full meter identifiers. Use synthetic examples. See SECURITY.md for sensitive concerns.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps using synthetic data
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS, app version and online/offline state
+  - type: textarea
+    id: checks
+    attributes:
+      label: Console errors or screenshots (redacted, synthetic only)
