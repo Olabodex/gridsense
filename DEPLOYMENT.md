@@ -51,7 +51,7 @@ A Direct Upload project cannot later be switched to Git integration in place und
 
 ## Current state
 
-Deployed 2026-12-21: https://gridsense-olabodex.pages.dev/ using the existing account and Pages Direct Upload, with all 54 static files accepted. The flow requested no billing/card, paid plan, custom domain, database, Function or new token. The dashboard reported success. GitHub source is public at https://github.com/Olabodex/gridsense; source publication and CI evidence are in PROJECT.md.
+Deployed 2026-12-21: https://gridsense-olabodex.pages.dev/ using the existing account and Pages Direct Upload, with all 54 static files accepted. The flow requested no billing/card, paid plan, custom domain, database, Function or new token. The dashboard reported success; a separate read-only plan check showed Free as Current plan. GitHub source is public at https://github.com/Olabodex/gridsense; source publication and CI evidence are in PROJECT.md.
 
 HTTPS checks returned 200 for the app, manifest, icons, service worker, privacy page, OCR worker and the language pack at `/ocr/lang/eng.traineddata.gz`. Live responses enforce the generated CSP, nosniff, frame denial and privacy/permissions headers. A disposable mobile-sized browser loaded the labelled demo, reloaded offline and opened Forecast offline with no page errors. Actual physical-device installation remains pending. A mistaken probe of `/ocr/eng.traineddata.gz` returned 404; the app uses the verified `/ocr/lang/` path.
 
