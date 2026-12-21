@@ -241,6 +241,12 @@ test("offline relaunch and a waiting update retain saved readings and form draft
     await page
       .getByRole("button", { name: "Save on this device", exact: true })
       .click();
+    // Leaving before the asynchronous IndexedDB commit can cancel the write.
+    // The dialog closes only after the app has acknowledged a successful save.
+    await expect(
+      page.getByRole("dialog", { name: "Add meter reading", exact: true }),
+    ).not.toBeVisible();
+    await expect(page.getByText("43 kWh", { exact: true })).toBeVisible();
     await page.goto("about:blank");
     await page.goto("/#readings");
     await expect(page.getByText("43 kWh", { exact: true })).toBeVisible();

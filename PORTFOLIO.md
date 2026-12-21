@@ -2,7 +2,7 @@
 
 **Know your power. Control your spending.**
 
-Built by Ponle Olabode, a Computer Science graduate based in Lagos, Nigeria. GridSense is separate from BioChain. Public source: https://github.com/Olabodex/gridsense. The live app URL will be added only after a verified deployment.
+Built by Ponle Olabode, a Computer Science graduate based in Lagos, Nigeria. GridSense is separate from BioChain. Public source: https://github.com/Olabodex/gridsense. Live app: https://gridsense-olabodex.pages.dev/ Employer demo: https://gridsense-olabodex.pages.dev/?demo=1.
 
 ## Project card copy
 

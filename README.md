@@ -4,7 +4,7 @@
 
 Pilot release candidate: **v0.3**. [Public repository](https://github.com/Olabodex/gridsense) | [Engineering case study and demo script](PORTFOLIO.md) | [Validation protocol](VALIDATION.md)
 
-Public HTTPS deployment is pending account sign-in and final verification; no live URL is claimed yet. Once hosted, `/?demo=1` opens an explicitly synthetic employer demo without an account.
+[Open GridSense](https://gridsense-olabodex.pages.dev/) | [Explore the synthetic demo](https://gridsense-olabodex.pages.dev/?demo=1). The employer demo is explicitly synthetic and needs no account.
 
 ![GridSense overview using labelled synthetic demo data](docs/assets/demo-overview.png)
 
@@ -32,7 +32,7 @@ npm run build
 npm start
 ```
 
-Open http://localhost:3000, let the initial shell download, then check Data & settings for offline readiness. The local static server binds to loopback only. A phone cannot access the computer's loopback; real-device installation needs a suitable HTTPS origin. No public deployment has been created.
+Open http://localhost:3000, let the initial shell download, then check Data & settings for offline readiness. The local static server binds to loopback only. A phone cannot access the computer's loopback; real-device installation needs a suitable HTTPS origin. The public HTTPS app is available at https://gridsense-olabodex.pages.dev/
 
 ## What works
 

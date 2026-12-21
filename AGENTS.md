@@ -39,7 +39,7 @@ Use incremental reviewable changes and update documentation alongside behavior. 
 
 ## Mandatory zero-budget and local-first constraints
 
-Development and operating ceiling is NGN 0. Do not provision paid services, add a billing card, start payment-required trials, subscribe, purchase hardware/domains or enable automatic paid upgrades. No paid APIs or hosted LLM calls. Verify official free-plan limits, commercial eligibility, card requirements and overage/suspension behavior before selecting any service; record evidence/date and unknowns in PROJECT.md. Cloudflare Pages is a candidate, not selected: signup/card-free configuration is still unverified. If a service cannot meet the constraint, keep development local.
+Development and operating ceiling is NGN 0. Do not provision paid services, add a billing card, start payment-required trials, subscribe, purchase hardware/domains or enable automatic paid upgrades. No paid APIs or hosted LLM calls. Verify official free-plan limits, commercial eligibility, card requirements and overage/suspension behavior before selecting any service; record evidence/date and unknowns in PROJECT.md. Cloudflare Pages static hosting is selected for the pilot; the existing account completed Direct Upload without a card or billing step. Keep paid resources disabled. If a service cannot meet the constraint, keep development local.
 
 Predictions, simulations and explainable recommendations run locally in TypeScript. Browser OCR is optional and must not block the manual planning workflow. The local Tesseract pack is an explicit opt-in; do not introduce CDN or paid API fallbacks. Python/FastAPI, Neon/Postgres, Redis, cloud auth, maps and background workers are deferred. Keep domain logic independent of UI/storage with stable IDs, versioned data and repository adapters so a future backend is an extension, not a domain rewrite. Do not claim future synchronization will require no engineering work.
 
@@ -59,7 +59,7 @@ Browser tests are explicitly authorized by the owner: `npm run test:e2e` uses Pl
 
 ## Public release conventions (v0.3)
 
-Owner explicitly authorized a public repository at https://github.com/Olabodex/gridsense and all release preparation. Preserve the GitHub noreply author identity. No public host is claimed until its deployment result is verified. Cloudflare sign-in is an owner step; do not automate authentication or introduce a paid plan/token. DEPLOYMENT.md contains checked limits.
+Owner explicitly authorized a public repository at https://github.com/Olabodex/gridsense and all release preparation. Preserve the GitHub noreply author identity. Verified public pilot: https://gridsense-olabodex.pages.dev/. Keep its origin stable. Cloudflare sign-in is an owner step; do not automate authentication or introduce a paid plan/token. DEPLOYMENT.md contains checked limits.
 
 CSP hashes are derived from each build's actual inline scripts by scripts/headers.mjs; local serve and public _headers must stay consistent. Never deploy an old _headers file alongside new HTML. Keep inline JavaScript disallowed, do not add broad unsafe-eval, and run the OCR/policy tests after changing security headers. Mobile dialogs/navigation must retain accessible names and focus handling.
 

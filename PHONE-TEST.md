@@ -11,7 +11,7 @@ This is a manual physical-device checklist, not a claim that Android or iPhone h
 
 ## Physical device prerequisites
 
-- Use an already verified HTTPS installation URL when one exists. No public host has been selected or deployed by this work. A computer's localhost URL is not reachable as that same origin from a phone.
+- Use the verified HTTPS app: https://gridsense-olabodex.pages.dev/ Cloudflare Pages hosts the static pilot. A computer's localhost URL is not reachable as that same origin from a phone.
 - The local production preview (`npm run build`, then `npm start`) supports desktop PWA testing. Development mode does not register a service worker.
 - On a real Android/iPhone, record OS/browser version, approximate device age, date, theme and test outcome. Keep exact address, full meter number, tokens and private photos out of Git, bug reports and screenshots.
 - Use the synthetic demo first. Do not delete real readings to test error states.
