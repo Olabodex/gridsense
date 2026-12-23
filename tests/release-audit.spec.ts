@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const views = [
-  ["home", "Your power. In perspective."],
+  ["home", "Your electricity, planned."],
   ["forecast", "Unit forecast"],
   ["consumption", "Consumption"],
   ["readings", "Meter readings"],
@@ -11,7 +11,7 @@ const views = [
   ["budget", "Budget"],
   ["settings", "Data & settings"],
 ];
-test("direct employer demo link stays synthetic and exits without modifying personal records", async ({
+test("direct demo link stays synthetic and exits without modifying personal records", async ({
   page,
 }) => {
   await page.goto("/?demo=1");
@@ -117,6 +117,7 @@ test("release policy blocks unauthorized inline scripts and escapes user notes",
     .getByLabel("Remaining balance (kWh)", { exact: true })
     .fill("72.5");
   const text = '<img src=x onerror="window.__noteExecuted=true">';
+  await page.getByText("Note or unusual reading", { exact: true }).click();
   await page.getByLabel("Note (optional)", { exact: true }).fill(text);
   await page
     .getByRole("button", { name: "Save on this device", exact: true })

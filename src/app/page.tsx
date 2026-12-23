@@ -72,7 +72,7 @@ const pages = [
     id: "home",
     label: "Overview",
     icon: House,
-    description: "A little clarity. A better power plan.",
+    description: "Check your units. Plan your next recharge.",
   },
   {
     id: "forecast",
@@ -1028,15 +1028,8 @@ export default function App() {
             )}
           <div className="page-heading">
             <div>
-              <div className="eyebrow">
-                {page === "home"
-                  ? "A LITTLE ENERGY INTELLIGENCE"
-                  : "KNOW YOUR POWER"}
-              </div>
               <h1>
-                {page === "home"
-                  ? "Your power. In perspective."
-                  : current.label}
+                {page === "home" ? "Your electricity, planned." : current.label}
               </h1>
               <p>{current.description}</p>
             </div>
@@ -1049,6 +1042,16 @@ export default function App() {
                 >
                   <Flame size={17} />
                   Explore demo
+                </button>
+              )}
+              {page === "home" && data.readings.length > 0 && (
+                <button
+                  className="button secondary"
+                  disabled={busy || loading}
+                  onClick={() => setModal({ type: "recharge" })}
+                >
+                  <ReceiptText size={17} />
+                  Record recharge
                 </button>
               )}
               {addButton}
@@ -1077,13 +1080,16 @@ export default function App() {
                         </span>
                       </div>
                     )}
-                  <div className="overview-grid">
-                    <Card className="balance-card">
+                  <section
+                    className="planning-board"
+                    aria-label="Your units and recharge plan"
+                  >
+                    <div className="balance-card">
                       <div className="section-label">
-                        <BatteryCharging size={18} />{" "}
+                        <BatteryCharging size={18} />
                         {data.kind === "balance"
-                          ? "LATEST CONFIRMED BALANCE"
-                          : "LATEST IMPORT REGISTER"}
+                          ? "Last meter balance"
+                          : "Last import register"}
                         <Tag>{demo ? "Synthetic" : "Reported"}</Tag>
                       </div>
                       <div className="balance-number">
@@ -1095,69 +1101,79 @@ export default function App() {
                           ? `Observed ${date(f.latest.at, true)} WAT`
                           : "Your first reading will appear here."}
                       </p>
-                      <div className="balance-decoration" aria-hidden="true">
-                        <Zap />
-                      </div>
                       <div className="card-bottom">
                         <span>
-                          <ShieldCheck size={15} />{" "}
+                          <ShieldCheck size={15} />
                           {f.latest
-                            ? "User-confirmed · not utility-verified"
-                            : "No hardware. No account required."}
+                            ? "Meter observation | not a live balance"
+                            : "Start with the kWh shown on your meter."}
                         </span>
                         <button
                           className="text-button"
                           onClick={() => navigate("readings")}
                         >
-                          History <ChevronRight size={15} />
+                          History
+                          <ChevronRight size={15} />
                         </button>
                       </div>
-                    </Card>
-                    <Card className="forecast-card">
+                    </div>
+                    <div className="forecast-card">
                       <ForecastSummary />
-                    </Card>
-                  </div>
-                  <div className="stats-grid">
-                    <Card>
-                      <span className="stat-icon">
-                        <Activity />
-                      </span>
-                      <span className="stat-label">Daily usage average</span>
-                      <div className="stat-value">
+                    </div>
+                  </section>
+                  {!f.latest && (
+                    <section
+                      className="first-reading-guide"
+                      aria-label="Get started"
+                    >
+                      <div>
+                        <h2>Start with one reading.</h2>
+                        <p>
+                          Check the kWh display on your meter. Add the number
+                          and time; we will build your usage history as you go.
+                        </p>
+                      </div>
+                      <button className="text-button" onClick={beginReading}>
+                        Set up my meter
+                        <ChevronRight size={16} />
+                      </button>
+                    </section>
+                  )}
+                  <dl
+                    className="summary-strip"
+                    aria-label="Recent usage and spending"
+                  >
+                    <div>
+                      <dt>Daily usage average</dt>
+                      <dd>
                         {valid.length ? number(f.average) : "—"}
                         <small>kWh / day</small>
-                      </div>
-                      <span className="stat-foot">
-                        Derived from recent intervals of at least 6 hours
-                      </span>
-                    </Card>
-                    <Card>
-                      <span className="stat-icon">
-                        <Wallet />
-                      </span>
-                      <span className="stat-label">Spent this month</span>
-                      <div className="stat-value">{money(spend.kobo)}</div>
-                      <span className="stat-foot">
+                      </dd>
+                      <dd className="summary-caption">
+                        Derived from recorded intervals
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Spent this month</dt>
+                      <dd>{money(spend.kobo)}</dd>
+                      <dd className="summary-caption">
                         Recorded purchases
                         {spend.missing
-                          ? ` · ${spend.missing} missing amounts`
+                          ? ` | ${spend.missing} missing amounts`
                           : ""}
-                      </span>
-                    </Card>
-                    <Card>
-                      <span className="stat-icon">
-                        <Gauge />
-                      </span>
-                      <span className="stat-label">Meter observations</span>
-                      <div className="stat-value">
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Meter observations</dt>
+                      <dd>
                         {data.readings.length}
                         <small>readings</small>
-                      </div>
-                      <span className="stat-foot">
-                        {number(f.days)} days of recent valid history
-                      </span>
-                    </Card>
-                  </div>
+                      </dd>
+                      <dd className="summary-caption">
+                        {number(f.days)} days of valid history
+                      </dd>
+                    </div>
+                  </dl>
                   <div className="content-grid">
                     <Card className="usage-card">
                       <div className="card-heading">
@@ -1175,16 +1191,8 @@ export default function App() {
                       <UsageChart />
                     </Card>
                     <Card className="plan-card">
-                      <span className="leaf-symbol">
-                        <Leaf size={27} />
-                      </span>
-                      <Tag tone="green-tag">
-                        SMALL CHANGES, REAL POSSIBILITIES
-                      </Tag>
-                      <h2>
-                        What if you used
-                        <br />a little less?
-                      </h2>
+                      <Leaf size={23} aria-hidden="true" />
+                      <h2>Make a plan for your appliances.</h2>
                       <p>
                         Explore the cost of your appliances and see what a
                         change in routine could mean.
@@ -1633,12 +1641,7 @@ export default function App() {
                 <>
                   <div className="lab-intro">
                     <div>
-                      <Tag tone="green-tag">YOUR PERSONAL WHAT-IF LAB</Tag>
-                      <h2>
-                        Understand the cost
-                        <br />
-                        of your everyday.
-                      </h2>
+                      <h2>Explore a change in your routine.</h2>
                       <p>
                         Try different usage hours. See the energy difference.
                         <br />
@@ -1651,10 +1654,6 @@ export default function App() {
                         <Plus size={17} />
                         Add appliance scenario
                       </button>
-                    </div>
-                    <div className="orb" aria-hidden="true">
-                      <Zap size={70} />
-                      <span>watts × hours × duty factor</span>
                     </div>
                   </div>
                   <div className="info-note">
@@ -2207,8 +2206,10 @@ export default function App() {
       >
         <div className="modal-heading">
           <div>
-            <span className="eyebrow">
-              {demo ? "SYNTHETIC DEMO" : "YOUR HOUSEHOLD"}
+            <span className="form-context">
+              {demo
+                ? "Synthetic demo | changes are temporary"
+                : "Private workspace | saved on this device"}
             </span>
             <h2 id="entry-title">
               {modal?.type === "reading"
@@ -2337,12 +2338,17 @@ export default function App() {
             )}
             {modal?.type === "setup" && (
               <>
+                <div className="setup-progress" aria-label="Step 1 of 2">
+                  <span className="current-step">Meter details</span>
+                  <ChevronRight size={15} />
+                  <span>First reading</span>
+                </div>
                 <p>
-                  Start with the display you can read. No full meter number or
-                  address needed.
+                  Two quick steps. Tell us which display you use, then add its
+                  kWh value. No meter number or address needed.
                 </p>
                 <label>
-                  Household nickname
+                  Household nickname (optional)
                   <input
                     name="name"
                     maxLength={80}
@@ -2372,13 +2378,56 @@ export default function App() {
             )}
             {modal?.type === "reading" && (
               <>
-                <p>
+                {data.readings.length === 0 && (
+                  <div className="setup-progress" aria-label="Step 2 of 2">
+                    <span>Meter details</span>
+                    <ChevronRight size={15} />
+                    <span className="current-step">First reading</span>
+                  </div>
+                )}
+                <p className="reading-intro">
                   Enter the{" "}
                   {data.kind === "balance"
                     ? "remaining units"
                     : "cumulative import register"}{" "}
                   shown on the same meter display each time.
                 </p>
+                <label>
+                  {data.kind === "balance"
+                    ? "Remaining balance"
+                    : "Import register"}{" "}
+                  (kWh)
+                  <input
+                    name="units"
+                    ref={readingInput}
+                    autoFocus
+                    required
+                    inputMode="decimal"
+                    className="reading-value-input"
+                    aria-describedby="reading-value-help"
+                    placeholder="e.g. 14.42"
+                    defaultValue={
+                      modal.record ? kwh(modal.record.milliKwh) : ""
+                    }
+                  />
+                </label>
+                <p id="reading-value-help" className="field-hint">
+                  Copy every digit, including the decimal point. Enter kWh, not
+                  the token number.
+                </p>
+                <label>
+                  Observed date and time (WAT)
+                  <input
+                    name="at"
+                    required
+                    type="datetime-local"
+                    defaultValue={localTime(modal.record?.at)}
+                  />
+                  <span className="field-hint">
+                    West Africa Time. Change this if you checked the meter
+                    earlier.
+                  </span>
+                </label>
                 <MeterScan
                   onCandidate={(value) => {
                     if (readingInput.current)
@@ -2393,50 +2442,31 @@ export default function App() {
                     type with my meter and corrected any error.
                   </label>
                 )}
-                <label>
-                  {data.kind === "balance"
-                    ? "Remaining balance"
-                    : "Import register"}{" "}
-                  (kWh)
-                  <input
-                    name="units"
-                    ref={readingInput}
-                    required
-                    inputMode="decimal"
-                    placeholder="e.g. 42.600"
-                    defaultValue={
-                      modal.record ? kwh(modal.record.milliKwh) : ""
-                    }
-                  />
-                </label>
-                <label>
-                  Observed date and time (WAT)
-                  <input
-                    name="at"
-                    required
-                    type="datetime-local"
-                    defaultValue={localTime(modal.record?.at)}
-                  />
-                </label>
-                <label>
-                  Note (optional)
-                  <input
-                    name="note"
-                    maxLength={500}
-                    placeholder="Something changed at home?"
-                    defaultValue={modal.record?.note ?? ""}
-                  />
-                </label>
-                <label className="check-field">
-                  <input name="review" type="checkbox" />
-                  Save for review even if this creates an inconsistent interval.
-                  Affected forecasts will be suppressed.
-                </label>
-                <p className="form-help">
-                  For a meter reset or replacement, archive the current segment
-                  in Data & settings. Recharge and observation times must be
-                  distinct to establish event order.
-                </p>
+                <details
+                  className="reading-options"
+                  open={!!modal.record?.note}
+                >
+                  <summary>Note or unusual reading</summary>
+                  <label>
+                    Note (optional)
+                    <input
+                      name="note"
+                      maxLength={500}
+                      placeholder="Something changed at home?"
+                      defaultValue={modal.record?.note ?? ""}
+                    />
+                  </label>
+                  <label className="check-field">
+                    <input name="review" type="checkbox" />
+                    Save for review even if this creates an inconsistent
+                    interval. Affected forecasts will be suppressed.
+                  </label>
+                  <p className="form-help">
+                    For a meter reset or replacement, archive the current
+                    segment in Data & settings. Recharge and observation times
+                    must be distinct to establish event order.
+                  </p>
+                </details>
               </>
             )}
             {modal?.type === "recharge" && (

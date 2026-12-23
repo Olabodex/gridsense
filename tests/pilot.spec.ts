@@ -260,7 +260,7 @@ test("responsive themes and app manifest provide an installable shell", async ({
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Your power. In perspective." }),
+    page.getByRole("heading", { name: "Your electricity, planned." }),
   ).toBeVisible();
   for (const width of [360, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
